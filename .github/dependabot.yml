@@ -1,7 +1,7 @@
 # ============================================================
 # .github/dependabot.yml (ALL-REPOS)
 # ============================================================
-# Updated: 2026-10-11
+# Updated: 2026-11-30
 #
 # WHAT: A configuration file for automated dependency updates.
 #       Dependabot is a GitHub service that checks for newer versions
@@ -9,7 +9,8 @@
 #       This YAML file tells Dependabot what to check and how often.
 #
 # WHEN: Use in repositories that contain GitHub Actions workflows.
-#       This standard checks GitHub Actions dependencies only.
+#       This standard checks GitHub Actions dependencies, plus one
+#       block per additional ecosystem the repository uses.
 #       Python dependencies are maintained separately using uv.
 #
 # TRIGGER: Dependabot checks for GitHub Actions updates quarterly.
@@ -49,6 +50,11 @@
 version: 2
 
 updates:
+
+  # ===================================
+  # === GitHub Actions (ALL)===
+  # ===================================
+
   - package-ecosystem: "github-actions"
 
     # WHY: "/" tells Dependabot to inspect GitHub Actions workflows for this
@@ -67,3 +73,23 @@ updates:
     cooldown:
       default-days: 7
       # WHY: Match the 7-day cooldown used by uv exclude-newer and prek.
+
+  # ===================================
+  # === npm (CUSTOM) ===
+  # ===================================
+
+  - package-ecosystem: "npm"
+
+    # WHY: "/" tells Dependabot to inspect package.json and
+    # package-lock.json at the repository root.
+    directory: "/"
+
+    schedule:
+      interval: "weekly"
+
+    commit-message:
+      prefix: "(deps)"
+
+    cooldown:
+      default-days: 7
+      # WHY: Match the cooldown used for GitHub Actions.

@@ -204,7 +204,7 @@ git push origin vX.Y.Z
 
 ### Task 4. Publish the tagged VSIX to the VS Code Marketplace
 
-1. Open the [extension packaging workflow](https://github.com/denisecase/section-comment-outline/actions/workflows/release-vs-code-extension.yml).
+1. Open the [Release VS Code Extension workflow](https://github.com/denisecase/section-comment-outline/actions/workflows/release-vs-code-extension.yml).
 2. Click the run for the tag just pushed. Wait for the green check mark.
 3. On that run's **Summary** page, scroll to **Artifacts**.
    Click `comment-section-outline-vsix` to download the ZIP to Downloads/.
