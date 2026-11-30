@@ -2,7 +2,7 @@
   "name": "comment-section-outline",
   "displayName": "Comment Section Outline",
   "description": "Shows structured comment section headers in the VS Code Outline.",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "publisher": "DeniseCase",
   "license": "MIT",
   "icon": "images/icon-192x192.png",
@@ -25,20 +25,71 @@
     "Formatters"
   ],
   "activationEvents": [
-    "onLanguage:markdown",
-    "onLanguage:toml",
-    "onLanguage:yaml",
-    "onLanguage:github-actions-workflow",
-    "onLanguage:jsonc",
-    "onLanguage:shellscript",
-    "onLanguage:powershell",
-    "workspaceContains:**/.gitattributes"
+    "onStartupFinished"
   ],
   "main": "./out/extension.js",
   "contributes": {
     "configuration": {
       "title": "Comment Section Outline",
       "properties": {
+        "commentSectionOutline.languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "azure-pipelines",
+            "bibtex",
+            "c",
+            "cpp",
+            "csharp",
+            "css",
+            "dockercompose",
+            "dockerfile",
+            "github-actions-workflow",
+            "go",
+            "html",
+            "ignore",
+            "ini",
+            "java",
+            "javascript",
+            "javascriptreact",
+            "jsonc",
+            "latex",
+            "lua",
+            "makefile",
+            "markdown",
+            "php",
+            "powershell",
+            "properties",
+            "python",
+            "ruby",
+            "rust",
+            "scss",
+            "shellscript",
+            "sql",
+            "terraform",
+            "tex",
+            "toml",
+            "typescript",
+            "typescriptreact",
+            "xml",
+            "yaml",
+            "zig"
+          ],
+          "description": "Language IDs whose === SECTION === comments appear in the Outline."
+        },
+        "commentSectionOutline.filePatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/.gitattributes",
+            "**/CODEOWNERS"
+          ],
+          "description": "Glob patterns for files with no language ID."
+        },
         "commentSectionOutline.enabled": {
           "type": "boolean",
           "default": true,

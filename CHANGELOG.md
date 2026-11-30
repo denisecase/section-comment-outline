@@ -13,6 +13,23 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.3.0] - 2026-11-30
+
+### Added
+
+- Support section comment headings in Rust, JavaScript, TypeScript, LaTeX,
+  SQL, Lua, Zig, and other languages that use `#`, `//`, `%`, `--`, `<!-- -->`,
+  or `/* */` comments.
+- Recognize `% === Section ===` and `-- === Section ===` comment styles.
+- Configure supported languages and file patterns through
+  `commentSectionOutline.languages` and `commentSectionOutline.filePatterns`.
+
+### Changed
+
+- Activate after startup so configured languages need no activation events.
+
+---
+
 ## [0.2.1] - 2026-11-20
 
 ### Added
@@ -31,8 +48,9 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - Data-driven SBOM conversion workflow (`sbom-conversion.yml`), run on demand
   against a successful `sbom-generation.yml` run. Conversion routes and
   correspondence policies are declared in `.github/sbom-routes.toml` and
-  `.github/sbom-correspondence.toml`. Per-record PURL preservation is reported
-  by route and policy, with a baseline comparison of the original SBOMs.
+  `.github/sbom-correspondence.toml`.
+  Per-record PURL preservation is reported by route and policy,
+  with a baseline comparison of the original SBOMs.
   Converter failures are recorded as route outcomes, and only inspection
   errors fail the run.
 - Generator records for the standard SBOM workflow (`sbom.yml`):
@@ -210,7 +228,8 @@ git push origin :refs/tags/vX.Z.Y
 
 ## Links
 
-[Unreleased]: https://github.com/denisecase/section-comment-outline/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/denisecase/section-comment-outline/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/denisecase/section-comment-outline/releases/tag/v0.3.0
 [0.2.1]: https://github.com/denisecase/section-comment-outline/releases/tag/v0.2.1
 [0.2.0]: https://github.com/denisecase/section-comment-outline/releases/tag/v0.2.0
 [0.1.1]: https://github.com/denisecase/section-comment-outline/releases/tag/v0.1.1

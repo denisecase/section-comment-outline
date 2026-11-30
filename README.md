@@ -21,6 +21,16 @@ This extension recognizes comment headers such as:
 # === Setup ===
 
 # === Install ===
+
+// === Build ===
+
+% === Chapter ===
+
+-- === Queries ===
+
+<!-- === Notes === -->
+
+/* === Styles === */
 ```
 
 ## Install from Marketplace
@@ -48,18 +58,50 @@ npm run package:vsix
 Then install the generated .vsix file in VS Code:
 
 ```shell
-code --install-extension comment-section-outline-0.2.1.vsix
+code --install-extension comment-section-outline-0.3.0.vsix
 ```
 
-After installation, open a supported file such as
-.gitattributes, Markdown, TOML, YAML, PowerShell, or
-VS Code JSONC settings.
+After installation, open a supported file.
 Section comments should appear in the VS Code **Outline** view.
 
 To uninstall the local extension:
 
 ```shell
 code --uninstall-extension denisecase.comment-section-outline
+```
+
+## Settings
+
+Open **Settings** and search for `Comment Section Outline`, or edit `settings.json`.
+
+- `commentSectionOutline.enabled`: turn Outline entries on or off.
+- `commentSectionOutline.languages`: language IDs whose section comments
+  appear in the Outline.
+- `commentSectionOutline.filePatterns`: glob patterns for files with no
+  language ID, such as `**/CODEOWNERS`.
+- `commentSectionOutline.includeDefaultPatterns`: recognize the built-in
+  `#`, `//`, `%`, `--`, `<!-- -->`, and `/* */` styles.
+- `commentSectionOutline.patterns`: additional regular expressions.
+  Capture group 1 is the section name.
+
+### Add a language
+
+Find the language ID in the VS Code
+[language identifiers](https://code.visualstudio.com/docs/languages/identifiers)
+list, then add it to `commentSectionOutline.languages`.
+
+In `settings.json`, the array replaces the default list,
+so include every language you want:
+
+```jsonc
+"commentSectionOutline.languages": ["markdown", "yaml", "zig"]
+```
+
+If the language uses a comment style that is not built in,
+add a pattern with the section name in capture group 1:
+
+```jsonc
+"commentSectionOutline.patterns": ["^\\s*;\\s*===\\s*(.*?)\\s*===\\s*$"]
 ```
 
 ## Release Packaging

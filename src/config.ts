@@ -19,6 +19,8 @@ export const DEFAULT_SECTION_PATTERNS = [
   "^\\s*//\\s*===\\s*(.*?)\\s*===\\s*$",
   "^\\s*<!--\\s*===\\s*(.*?)\\s*===\\s*-->\\s*$",
   "^\\s*/\\*\\s*===\\s*(.*?)\\s*===\\s*\\*/\\s*$",
+  "^\\s*%\\s*===\\s*(.*?)\\s*===\\s*$",
+  "^\\s*--\\s*===\\s*(.*?)\\s*===\\s*$",
 ] as const;
 
 // === Public configuration model ===

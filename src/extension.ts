@@ -3,23 +3,39 @@ import { SectionSymbolProvider } from "./sectionSymbolProvider";
 
 export function activate(context: vscode.ExtensionContext): void {
   const provider = new SectionSymbolProvider();
+  let registration: vscode.Disposable | undefined;
 
-  const selector: vscode.DocumentSelector = [
-    { scheme: "file", language: "ignore" },
-    { scheme: "file", language: "properties" },
-    { scheme: "file", language: "toml" },
-    { scheme: "file", language: "yaml" },
-    { scheme: "file", language: "github-actions-workflow" },
-    { scheme: "file", language: "jsonc" },
-    { scheme: "file", language: "markdown" },
-    { scheme: "file", language: "shellscript" },
-    { scheme: "file", language: "powershell" },
-    { scheme: "file", pattern: "**/.gitattributes" },
-    { scheme: "file", pattern: "**/CODEOWNERS" },
-  ];
+  const register = (): void => {
+    registration?.dispose();
+
+    const config = vscode.workspace.getConfiguration("commentSectionOutline");
+    const languages = config.get<string[]>("languages", []);
+    const patterns = config.get<string[]>("filePatterns", []);
+
+    const selector: vscode.DocumentSelector = [
+      ...languages.map((language) => ({ scheme: "file", language })),
+      ...patterns.map((pattern) => ({ scheme: "file", pattern })),
+    ];
+
+    registration = vscode.languages.registerDocumentSymbolProvider(
+      selector,
+      provider,
+    );
+  };
+
+  register();
 
   context.subscriptions.push(
-    vscode.languages.registerDocumentSymbolProvider(selector, provider),
+    {
+      dispose: (): void => {
+        registration?.dispose();
+      },
+    },
+    vscode.workspace.onDidChangeConfiguration((event) => {
+      if (event.affectsConfiguration("commentSectionOutline")) {
+        register();
+      }
+    }),
   );
 }
 
