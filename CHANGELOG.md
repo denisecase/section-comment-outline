@@ -171,6 +171,12 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
    - Workflow filename: `release-vs-code-extension.yml`
    - Environment: optional
 
+Temporary:
+
+- watch <https://github.com/EclipseFdn/open-vsx.org/issues/16528>
+- complete <https://open-vsx.org/user-settings/trusted-publishers>
+- pending <https://open-vsx.org/user-settings/extensions/DeniseCase/comment-section-outline>
+
 ## Release Procedure (Required)
 
 Follow these steps exactly when creating a new release.
