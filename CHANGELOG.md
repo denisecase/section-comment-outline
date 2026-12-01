@@ -11,6 +11,26 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Added
+
+- Integration tests for extension enablement, language selection,
+  file pattern matching, and dynamic configuration changes.
+- Dependabot monitoring for npm dependencies with a seven-day cooldown.
+- Open VSX publisher setup and manual release instructions.
+
+### Changed
+
+- Remove all generated VSIX files during cleanup, regardless of version.
+- Compile the extension before running extension-host tests.
+- Restrict TypeScript to the 6.0 series until typescript-eslint
+  supports newer versions.
+
+### Fixed
+
+- Honor the `commentSectionOutline.enabled` setting when providing
+  Outline symbols.
+- Resolve the TypeScript and typescript-eslint peer dependency conflict.
+
 ---
 
 ## [0.3.0] - 2026-11-30
