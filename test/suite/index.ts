@@ -8,8 +8,10 @@
 
 import { runExtensionTests } from "./extension.test";
 import { runPatternTests } from "./patterns.test";
+import { runSettingsTests } from "./settings.test";
 
 export async function run(): Promise<void> {
   await runPatternTests();
   await runExtensionTests();
+  await runSettingsTests();
 }

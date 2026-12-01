@@ -1,6 +1,7 @@
 # Comment Section Outline (VS Code Extension)
 
 [![VS Code Marketplace](https://img.shields.io/badge/VS%20Code%20Marketplace-Install-blue)](https://marketplace.visualstudio.com/items?itemName=DeniseCase.comment-section-outline)
+[![Open VSX Registry](https://img.shields.io/badge/Open%20VSX%20Registry-Install-purple)](https://open-vsx.org/extension/DeniseCase/comment-section-outline)
 [![CI TypeScript](https://github.com/denisecase/section-comment-outline/actions/workflows/ci-ts.yml/badge.svg?branch=main)](https://github.com/denisecase/section-comment-outline/actions/workflows/ci-ts.yml)
 [![Release VS Code Extension](https://github.com/denisecase/section-comment-outline/actions/workflows/release-vs-code-extension.yml/badge.svg?branch=main)](https://github.com/denisecase/section-comment-outline/actions/workflows/release-vs-code-extension.yml)
 [![Check Links](https://github.com/denisecase/section-comment-outline/actions/workflows/links.yml/badge.svg)](https://github.com/denisecase/section-comment-outline/actions/workflows/links.yml)

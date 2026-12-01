@@ -18,6 +18,16 @@ export class SectionSymbolProvider implements vscode.DocumentSymbolProvider {
   ): vscode.ProviderResult<vscode.DocumentSymbol[]> {
     const symbols: vscode.DocumentSymbol[] = [];
 
+    // Respect the user's extension enable/disable setting.
+    const config = vscode.workspace.getConfiguration(
+      "commentSectionOutline",
+      document.uri,
+    );
+
+    if (!config.get<boolean>("enabled", true)) {
+      return symbols;
+    }
+
     for (let lineNumber = 0; lineNumber < document.lineCount; lineNumber++) {
       if (token.isCancellationRequested) {
         return symbols;

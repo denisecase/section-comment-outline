@@ -142,6 +142,35 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - VS Code extension packaging is performed through the
   release workflow or locally with `vsce`.
 
+## One-Time Setup for Extension Providers
+
+### Create Publisher Account in Visual Studio Marketplace (VS Code)
+
+[Official guide](https://code.visualstudio.com/api/working-with-extensions/publishing-extension)
+
+1. Sign in with a Microsoft account at <https://marketplace.visualstudio.com/manage>.
+2. Create a publisher.
+3. Set the publisher ID to match `publisher` in `package.json`.
+4. Configure Trusted Publishing (OIDC) for the GitHub repository and release workflow.
+
+### Create Publisher Account in Open VSX Registry (VSCodium)
+
+[Official guide](https://github.com/eclipse/openvsx/wiki/Publishing-Extensions)
+
+1. Sign in with GitHub at <https://open-vsx.org/>.
+2. Complete the Eclipse Foundation publisher agreement if prompted.
+3. Sign up for Eclipse. Attach GitHub Account. Set up 2FA (e.g. FreeOTP).
+4. Go to [User Settings / Trusted Publishers](https://open-vsx.org/user-settings/trusted-publishers)
+5. Create namespace `DeniseCase`.
+6. Complete the Publisher Agreement.
+7. Publish the first VSIX manually.
+8. Open <https://open-vsx.org/user-settings/trusted-publishers>.
+9. Select the namespace and register a GitHub Actions trusted publisher:
+   - Organization or user: `denisecase`
+   - Repository: `section-comment-outline`
+   - Workflow filename: `release-vs-code-extension.yml`
+   - Environment: optional
+
 ## Release Procedure (Required)
 
 Follow these steps exactly when creating a new release.
@@ -218,6 +247,17 @@ git push origin vX.Y.Z
 8. After Marketplace verification completes, open the
    [Comment Section Outline listing](https://marketplace.visualstudio.com/items?itemName=DeniseCase.comment-section-outline).
    Click **Version History** and confirm the new version appears.
+
+### Task 5. Publish the tagged VSIX to Open VSX Registry
+
+1. Use the same `.vsix` file extracted in Task 4.
+2. Open [Open VSX](https://open-vsx.org/) and sign in with GitHub.
+3. Open your user settings and select Extensions.
+4. Select Upload Extension.
+5. Select the `.vsix` file and complete the upload.
+6. After verification completes, open the
+   [Comment Section Outline listing](https://open-vsx.org/extension/DeniseCase/comment-section-outline).
+7. Confirm the new version appears.
 
 ## Only As Needed (delete a tag)
 
