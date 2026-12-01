@@ -92,3 +92,8 @@ updates:
     cooldown:
       default-days: 7
       # WHY: Match the cooldown used for GitHub Actions.
+
+    # WHY: typescript-eslint does not yet support TypeScript 6.1 or later.
+    ignore:
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
